@@ -756,11 +756,6 @@ namespace Chroma {
 				QDPIO::cout << "Try the various factories" << std::endl;
 
 				
-				//
-				// Initialize fermion action and create the solver
-				//
-				SB::ChimeraSolver PP{params.param.prop.fermact,
-					params.param.prop.invParam, u};
 				swatch.start();
 
 				//
@@ -1043,6 +1038,13 @@ namespace Chroma {
 					} // for timesource
 				} // if factorized
 				else {
+
+				//
+				// Initialize fermion action and create the solver
+				//
+				SB::ChimeraSolver PP{params.param.prop.fermact,
+					params.param.prop.invParam, u};
+
 					// Loop over each time source
 					for (int tt = 0; tt < t_sources.size(); ++tt) {
 						int t_source = t_sources[tt]; // This is the actual time-slice.
